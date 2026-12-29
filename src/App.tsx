@@ -1,0 +1,85 @@
+import { useState } from 'react'
+import './App.css'
+import type { Species } from '@pkmn/dex';
+import type { FormatSelection } from './dex';
+import GenerationSelect from './GenerationSelect';
+import PokemonSelect from './PokemonSelect';
+import LevelSelect from './LevelSelect';
+import { SpeedTierTable, type TierColumnId } from './SpeedTierTable';
+
+function App() {
+  const [format, setFormat] = useState<FormatSelection>(9);
+  const [selectedSpecies, setSelectedSpecies] = useState<Species | null>(null);
+  const [level, setLevel] = useState<number>(100);
+  const [tableSpecies, setTableSpecies] = useState<Species[]>([]);
+  const [tierChecks, setTierChecks] = useState<Record<string, Partial<Record<TierColumnId, boolean>>>>({});
+
+  const handleGenChange = (newGen: FormatSelection) => {
+    setFormat(newGen);
+    setSelectedSpecies(null);
+    if (newGen === 'champions') {
+      setLevel(50);
+    }
+  };
+
+  const addSelectedSpecies = () => {
+    if (!selectedSpecies) return;
+
+    setTableSpecies((current) =>
+      current.some(pokemon => pokemon.id === selectedSpecies.id)
+        ? current
+        : [...current, selectedSpecies].toSorted((a, b) => (a.baseStats.spe - b.baseStats.spe) || (a.id.localeCompare(b.id))),
+    );
+  }
+
+  const removeSpecies = (speciesId: string) => {
+    setTableSpecies((current) =>
+        current.filter((pokemon) => pokemon.id !== speciesId),
+      );
+
+      setTierChecks((current) => {
+        const next = { ...current };
+        delete next[speciesId];
+        return next;
+      });
+  };
+
+  const handleTierToggle = (speciesId: string, columnId: TierColumnId, isChecked: boolean) => {
+    setTierChecks((current) => ({
+      ...current,
+      [speciesId]: {
+        ...current[speciesId],
+        [columnId]: isChecked,
+      },
+    }));
+  };
+
+  return (
+    <main>
+      <h1>Speed Tiers Generator</h1>
+      <GenerationSelect value={format} onChange={handleGenChange} />
+
+      <LevelSelect value={level} onChange={setLevel} />
+
+      <PokemonSelect format={format} species={selectedSpecies} onChange={setSelectedSpecies} />
+
+      <button
+        type="button"
+        onClick={addSelectedSpecies}
+        disabled={!selectedSpecies}
+      >
+        Add Pokemon to table
+      </button>
+
+      <SpeedTierTable
+        format={format}
+        species={tableSpecies}
+        checked={tierChecks}
+        onToggle={handleTierToggle}
+        onRemove={removeSpecies}
+      />
+    </main>
+  )
+}
+
+export default App;
