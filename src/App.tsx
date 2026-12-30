@@ -2,10 +2,10 @@ import { useState } from 'react'
 import './App.css'
 import type { Species } from '@pkmn/dex';
 import type { FormatSelection } from './dex';
-import GenerationSelect from './GenerationSelect';
-import PokemonSelect from './PokemonSelect';
-import LevelSelect from './LevelSelect';
-import { SpeedTierTable, type TierColumnId } from './SpeedTierTable';
+import GenerationSelect from './components/GenerationSelect';
+import PokemonSelect from './components/PokemonSelect';
+import LevelSelect from './components/LevelSelect';
+import { SpeedTierTable, type TierColumnId } from './components/SpeedTierTable';
 
 function App() {
   const [format, setFormat] = useState<FormatSelection>(9);

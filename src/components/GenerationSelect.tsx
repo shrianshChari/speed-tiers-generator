@@ -1,5 +1,5 @@
 import Select, { type SingleValue } from "react-select";
-import type { FormatSelection } from "./dex";
+import type { FormatSelection } from "../dex";
 
 interface FormatOption {
   value: FormatSelection;

@@ -1,5 +1,5 @@
 import type { Species } from "@pkmn/dex";
-import type { FormatSelection } from "./dex";
+import type { FormatSelection } from "../dex";
 
 export type TierColumnId =
   | "max-stat-exp"

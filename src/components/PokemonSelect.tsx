@@ -1,5 +1,5 @@
 import Select, { type SingleValue } from "react-select";
-import { getDex, type FormatSelection } from "./dex";
+import { getDex, type FormatSelection } from "../dex";
 import type { Species } from "@pkmn/dex";
 
 interface PokemonOption {
