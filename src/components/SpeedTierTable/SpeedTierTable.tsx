@@ -13,6 +13,8 @@ export type TierColumnId =
   | "252-ev-plus-speed-plus-one"
   | "252-ev-neutral-plus-two"
   | "252-ev-plus-speed-plus-two"
+  | "0-sp-minus-speed"
+  | "0-sp-neutral"
   | "32-sp-neutral"
   | "32-sp-plus-speed"
   | "32-sp-neutral-plus-one"
@@ -42,9 +44,8 @@ const GEN_3_9_COLUMNS: TierColumn[] = [
 ];
 
 const CHAMPIONS_COLUMNS: TierColumn[] = [
-  { id: "zero-iv-minus-speed", label: "0 IV, −Spe" },
-  { id: "31-iv-minus-speed", label: "31 IV, −Spe" },
-  { id: "31-iv-neutral", label: "31 IV, neutral" },
+  { id: "0-sp-minus-speed", label: "0 SPs, −Spe" },
+  { id: "0-sp-neutral", label: "0 SPs, neutral" },
   { id: "32-sp-neutral", label: "32 SPs, neutral" },
   { id: "32-sp-plus-speed", label: "32 SPs, +Spe" },
   { id: "32-sp-neutral-plus-one", label: "32 SPs, neutral, +1" },
