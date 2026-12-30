@@ -5,7 +5,7 @@ import type { FormatSelection } from './dex';
 import GenerationSelect from './components/GenerationSelect';
 import PokemonSelect from './components/PokemonSelect';
 import LevelSelect from './components/LevelSelect';
-import { SpeedTierTable, type TierColumnId } from './components/SpeedTierTable';
+import { SpeedTierTable, type TierColumnId } from './components/SpeedTierTable/SpeedTierTable';
 
 function App() {
   const [format, setFormat] = useState<FormatSelection>(9);

@@ -1,5 +1,6 @@
 import type { Species } from "@pkmn/dex";
-import type { FormatSelection } from "../dex";
+import type { FormatSelection } from "../../dex";
+import './SpeedTierTable.css';
 
 export type TierColumnId =
   | "max-stat-exp"
