@@ -1,8 +1,8 @@
 import type { FormatSelection } from "./dex";
 import type { TierColumnId } from "./tierColumn";
 
-type SpeedNature = 0.9 | 1 | 1.1;
-type SpeedBoost = 0 | 1 | 2;
+export type SpeedNature = 0.9 | 1 | 1.1;
+export type SpeedBoost = 0 | 1 | 2;
 
 function applySpeedBoost(speed: number, boost: SpeedBoost): number {
   if (boost === 1) return Math.floor(3 * speed / 2);

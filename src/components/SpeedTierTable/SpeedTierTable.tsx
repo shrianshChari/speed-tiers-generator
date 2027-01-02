@@ -2,6 +2,7 @@ import type { Species } from "@pkmn/dex";
 import type { FormatSelection } from "../../dex";
 import { type TierChecks, type TierColumnId, getColumns } from "../../tierColumn";
 import './SpeedTierTable.css';
+import TrashCan from "../TrashCan";
 
 
 interface SpeedTierTableProps {

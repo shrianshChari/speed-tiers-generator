@@ -3,12 +3,14 @@ import { type FormatSelection } from "../dex";
 import { type TierChecks } from "../tierColumn";
 import { type Species } from "@pkmn/dex";
 import { buildSpeedTierBbCode } from "../speedTierBbCode";
+import type { CustomSpeedBuild } from "./CustomSpeedTable/CustomSpeedTable";
 
 interface BBCodeExportProps {
   format: FormatSelection;
   level: number;
   species: Species[];
   checked: TierChecks;
+  customBuilds: CustomSpeedBuild[];
 }
 
 export function BBCodeExport({
@@ -16,12 +18,13 @@ export function BBCodeExport({
   level,
   species,
   checked,
+  customBuilds,
 }: BBCodeExportProps) {
   const [output, setOutput] = useState("");
 
   const generateBbCode = () => {
     setOutput(
-      buildSpeedTierBbCode(format, level, species, checked)
+      buildSpeedTierBbCode(format, level, species, checked, customBuilds)
     );
   };
 

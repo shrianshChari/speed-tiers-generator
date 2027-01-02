@@ -7,6 +7,7 @@ import LevelSelect from './components/LevelSelect';
 import { type TierChecks, type TierColumnId } from './tierColumn';
 import { SpeedTierTable } from './components/SpeedTierTable/SpeedTierTable';
 import { BBCodeExport } from './components/BBCodeExport';
+import CustomSpeedTable, { type CustomSpeedBuild } from './components/CustomSpeedTable/CustomSpeedTable';
 
 function App() {
   const [format, setFormat] = useState<FormatSelection>(9);
@@ -14,6 +15,7 @@ function App() {
   const [level, setLevel] = useState<number>(100);
   const [tableSpecies, setTableSpecies] = useState<Species[]>([]);
   const [tierChecks, setTierChecks] = useState<TierChecks>({});
+  const [customBuilds, setCustomBuilds] = useState<CustomSpeedBuild[]>([]);
 
   const handleGenChange = (newGen: FormatSelection) => {
     setFormat(newGen);
@@ -62,29 +64,49 @@ function App() {
 
       <LevelSelect value={level} onChange={setLevel} />
 
-      <PokemonSelect format={format} species={selectedSpecies} onChange={setSelectedSpecies} />
+      <hr />
 
-      <button
-        type="button"
-        onClick={addSelectedSpecies}
-        disabled={!selectedSpecies}
-      >
-        Add Pokemon to table
-      </button>
+      <section>
+        <h2>Part 1: Standard Thresholds</h2>
 
-      <SpeedTierTable
+        <PokemonSelect
+          format={format}
+          species={selectedSpecies}
+          onChange={setSelectedSpecies}
+        />
+
+        <button
+          type="button"
+          onClick={addSelectedSpecies}
+          disabled={!selectedSpecies}
+        >
+          Add Pokemon to table
+        </button>
+
+        <SpeedTierTable
+          format={format}
+          species={tableSpecies}
+          checked={tierChecks}
+          onToggle={handleTierToggle}
+          onRemove={removeSpecies}
+        />
+      </section>
+
+      <CustomSpeedTable
         format={format}
-        species={tableSpecies}
-        checked={tierChecks}
-        onToggle={handleTierToggle}
-        onRemove={removeSpecies}
+        level={level}
+        rows={customBuilds}
+        onRowsChange={setCustomBuilds}
       />
+
+      <br />
 
       <BBCodeExport
         format={format}
         level={level}
         species={tableSpecies}
         checked={tierChecks}
+        customBuilds={customBuilds}
       />
     </main>
   )
