@@ -35,8 +35,17 @@ export default function PokemonSelect({ format, species, onChange }: PokemonSele
   };
 
   return <Select<PokemonOption, false>
+    id={crypto.randomUUID()}
     options={POKEMON_OPTIONS}
     value={selectedOption}
     onChange={handleChange}
+    menuPortalTarget={document.body}
+    menuPosition="fixed"
+    styles={{
+      menuPortal: base => ({
+        ...base,
+        zIndex: 9999,
+      })
+    }}
   />
 }
