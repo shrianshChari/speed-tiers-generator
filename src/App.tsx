@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './App.css'
 import type { Species } from '@pkmn/dex';
 import type { FormatSelection } from './dex';
 import GenerationSelect from './components/GenerationSelect';
