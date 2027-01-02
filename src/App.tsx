@@ -7,6 +7,7 @@ import PokemonSelect from './components/PokemonSelect';
 import LevelSelect from './components/LevelSelect';
 import { type TierChecks, type TierColumnId } from './tierColumn';
 import { SpeedTierTable } from './components/SpeedTierTable/SpeedTierTable';
+import { BBCodeExport } from './components/BBCodeExport';
 
 function App() {
   const [format, setFormat] = useState<FormatSelection>(9);
@@ -78,6 +79,13 @@ function App() {
         checked={tierChecks}
         onToggle={handleTierToggle}
         onRemove={removeSpecies}
+      />
+
+      <BBCodeExport
+        format={format}
+        level={level}
+        species={tableSpecies}
+        checked={tierChecks}
       />
     </main>
   )
