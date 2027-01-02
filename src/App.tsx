@@ -5,14 +5,15 @@ import type { FormatSelection } from './dex';
 import GenerationSelect from './components/GenerationSelect';
 import PokemonSelect from './components/PokemonSelect';
 import LevelSelect from './components/LevelSelect';
-import { SpeedTierTable, type TierColumnId } from './components/SpeedTierTable/SpeedTierTable';
+import { type TierChecks, type TierColumnId } from './tierColumn';
+import { SpeedTierTable } from './components/SpeedTierTable/SpeedTierTable';
 
 function App() {
   const [format, setFormat] = useState<FormatSelection>(9);
   const [selectedSpecies, setSelectedSpecies] = useState<Species | null>(null);
   const [level, setLevel] = useState<number>(100);
   const [tableSpecies, setTableSpecies] = useState<Species[]>([]);
-  const [tierChecks, setTierChecks] = useState<Record<string, Partial<Record<TierColumnId, boolean>>>>({});
+  const [tierChecks, setTierChecks] = useState<TierChecks>({});
 
   const handleGenChange = (newGen: FormatSelection) => {
     setFormat(newGen);
