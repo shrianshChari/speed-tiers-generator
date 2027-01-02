@@ -4,7 +4,7 @@ import './SpeedTierTable.css';
 
 export type TierColumnId =
   | "max-stat-exp"
-  | "zero-iv-minus-speed"
+  | "0-iv-minus-speed"
   | "31-iv-minus-speed"
   | "31-iv-neutral"
   | "252-ev-neutral"
@@ -32,7 +32,7 @@ const GEN_1_2_COLUMNS: TierColumn[] = [
 ];
 
 const GEN_3_9_COLUMNS: TierColumn[] = [
-  { id: "zero-iv-minus-speed", label: "0 IV, −Spe" },
+  { id: "0-iv-minus-speed", label: "0 IV, −Spe" },
   { id: "31-iv-minus-speed", label: "31 IV, −Spe" },
   { id: "31-iv-neutral", label: "31 IV, neutral" },
   { id: "252-ev-neutral", label: "252 EVs, neutral" },
