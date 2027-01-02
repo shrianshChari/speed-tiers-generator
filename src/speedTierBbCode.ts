@@ -125,5 +125,5 @@ export function buildSpeedTierBbCode(
     .toSorted((a, b) => b.speed - a.speed || a.name.localeCompare(b.name))
     .map((row) => row.bbcode);
 
-  return `[TABLE]\n${headerRow}\n${bodyRows.join("\n")}\n[/TABLE]`;
+  return `[CENTER][TABLE]\n${headerRow}\n${bodyRows.join("\n")}\n[/TABLE][/CENTER]`;
 }
