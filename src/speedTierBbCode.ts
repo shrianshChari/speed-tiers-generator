@@ -83,7 +83,7 @@ export function buildSpeedTierBbCode(
         if (speed === null) return [];
 
         const commonCells = [
-          `[TH]${pokemon.name}[/TH]`,
+          `[TH]${pokemon.name} :${pokemon.name.toLowerCase()}:[/TH]`,
           `[TD]${pokemon.baseStats.spe}[/TD]`,
         ];
 
